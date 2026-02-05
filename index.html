@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enterprise Global Platform</title>
+    <style>
+        body { font-family: sans-serif; background: #121212; color: white; text-align: center; padding: 20px; margin: 0; }
+        .card { background: #1e1e1e; padding: 25px; border-radius: 20px; border: 1px solid #333; margin: 20px auto; max-width: 90%; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        .value { font-size: 38px; color: #00ff88; font-weight: bold; display: block; margin: 15px 0; }
+        .btn { background: #007bff; color: white; border: none; padding: 20px 40px; border-radius: 12px; font-weight: bold; cursor: pointer; font-size: 16px; width: 100%; max-width: 300px; }
+        #msg-erro { position: fixed; top: 20px; left: 50%; transform: translateX(-50%); background: #ff4444; padding: 15px 25px; border-radius: 10px; display: none; z-index: 100; font-weight: bold; }
+    </style>
+</head>
+<body onclick="mostrarErro(event)">
+    <div id="msg-erro">Não é bem isso</div>
+    
+    <h1 style="color: #888; font-size: 18px; margin-top: 30px;">DASHBOARD ENTERPRISE</h1>
+    
+    <div class="card">
+        <p style="color: #aaa; margin: 0;">LUCRO LÍQUIDO (BETA)</p>
+        <span class="value" id="lucro">R$ 0,00</span>
+    </div>
+
+    <button class="btn" onclick="gerarVenda(event)">REGISTRAR VENDA REAL</button>
+
+    <script>
+        let saldo = 0;
+        function gerarVenda(e) {
+            e.stopPropagation();
+            const valorVenda = Math.floor(Math.random() * 450) + 50;
+            const comissao = valorVenda * 0.05;
+            saldo += comissao;
+            document.getElementById('lucro').innerText = `R$ ${saldo.toLocaleString('pt-br', {minimumFractionDigits: 2})}`;
+        }
+
+        function mostrarErro(e) {
+            const erro = document.getElementById('msg-erro');
+            erro.style.display = 'block';
+            setTimeout(() => erro.style.display = 'none', 1500);
+        }
+    </script>
+</body>
+  </html>
+  
